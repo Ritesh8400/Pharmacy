@@ -1,0 +1,178 @@
+﻿@model List<Pharmacy.Models.Medicine>
+
+    <div class="site-wrap">
+
+        <div class="bg-light py-3">
+            <div class="container">
+                <div class="row">
+                <div class="col-md-12 mb-0"><a asp-controller="Pharmacy" asp-action="Index">Home</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Store</strong></div>
+                </div>
+            </div>
+        </div>
+
+    <div class="site-section">
+        <div class="container">
+
+            <!-- 🔹 TOP FILTER ROW -->
+            <div class="row mb-4 align-items-end">
+
+                <!-- CATEGORY -->
+                <div class="col-md-3">
+                    <label class="font-weight-bold">Category</label>
+                    <select class="form-control" onchange="location = this.value;">
+                        <option value="@Url.Action("Shop")">All</option>
+
+                        @foreach (var category in ViewBag.Categories)
+                        {
+                            <option value="@Url.Action("Shop", new { category = category })">
+                                @category
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <!-- BRAND -->
+                <div class="col-md-3">
+                    <label class="font-weight-bold">Brand</label>
+                    <select class="form-control" onchange="location = this.value;">
+                        <option value="@Url.Action("Shop")">All</option>
+
+                        @foreach (var brand in ViewBag.Brands)
+                        {
+                            <option value="@Url.Action("Shop", new { brand = brand })">
+                                @brand
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <!-- SORT -->
+                <div class="col-md-3">
+                    <label class="font-weight-bold">Sort By</label>
+                    <select class="form-control"
+                            onchange="location = this.value;">
+                        <option value="#">Select</option>
+                        <option value="?sort=name_asc">Name A-Z</option>
+                        <option value="?sort=name_desc">Name Z-A</option>
+                        <option value="?sort=price_low">Price Low → High</option>
+                        <option value="?sort=price_high">Price High → Low</option>
+                    </select>
+                </div>
+
+                <!-- PRESCRIPTION FILTER -->
+                <div class="col-md-3">
+                    <label class="font-weight-bold">Prescription</label>
+                    <select class="form-control"
+                            onchange="location = this.value;">
+                        <option value="@Url.Action("Shop")">All</option>
+                        <option value="?prescription=true">Required</option>
+                        <option value="?prescription=false">Not Required</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- 🔹 PRODUCT GRID ROW -->
+            <div class="row">
+
+                @foreach (var item in Model)
+                {
+                    <div class="col-sm-6 col-lg-4 text-center item mb-4">
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.Id">
+                            <img src="@Url.Content("~" + item.Image)"
+                                style=" height: 350px; width: 100%; padding: 6px; border-radius: 10px;">
+                        </a>
+
+                        <h5 class="mt-2">
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id">
+                                @item.Name
+                            </a>
+                        </h5>
+
+                        <p class="text-muted">@item.Brand</p>
+
+                        <p class="price font-weight-bold">
+                            ₹ @item.PricePerStrip
+                        </p>
+
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- 🔹 PAGINATION -->
+            <div class="row mt-5">
+                <div class="col-md-12 text-center">
+
+                    @if (ViewBag.TotalPages > 1)
+                    {
+                        <div class="btn-group">
+
+                            @if (ViewBag.CurrentPage > 1)
+                            {
+                                <a asp-action="Shop"
+                                   asp-route-page="@(ViewBag.CurrentPage - 1)"
+                                   class="btn btn-outline-primary">
+                                    Prev
+                                </a>
+                            }
+
+                            @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+                            {
+                                <a asp-action="Shop"
+                                   asp-route-page="@i"
+                                   class="btn @(ViewBag.CurrentPage == i ? "btn-primary" : "btn-outline-primary")">
+                                    @i
+                                </a>
+                            }
+
+                            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                            {
+                                <a asp-action="Shop"
+                                   asp-route-page="@(ViewBag.CurrentPage + 1)"
+                                   class="btn btn-outline-primary">
+                                    Next
+                                </a>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="site-section bg-secondary bg-image" style="background-image: url('/images/bg_2.jpg');">
+        <div class="container">
+            <div class="row align-items-stretch">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('/images/bg_1.jpg');">
+                        <div class="banner-1-inner align-self-center">
+                            <h2>Pharma Products</h2>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae ex ad minus rem odio voluptatem.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('/images/bg_2.jpg');">
+                        <div class="banner-1-inner ml-auto  align-self-center">
+                            <h2>Rated by Experts</h2>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae ex ad minus rem odio voluptatem.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>

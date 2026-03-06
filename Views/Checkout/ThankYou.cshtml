@@ -1,0 +1,201 @@
+﻿@using System.Text.Json
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Thank You";
+
+    var orderJson = ViewBag.LastOrder as string;
+    JsonElement order = default;
+    JsonElement address = default;
+    bool hasOrder = false;
+
+    string orderId = "";
+    string paymentId = "";
+    string totalAmount = "0";
+
+    string firstName = "";
+    string lastName = "";
+    string fullName = "";
+    string fullAddress = "";
+    string state = "";
+    string zip = "";
+    string country = "";
+    string email = "";
+    string phone = "";
+    string notes = "";
+
+    if (!string.IsNullOrEmpty(orderJson))
+    {
+        order = JsonSerializer.Deserialize<JsonElement>(orderJson);
+        hasOrder = true;
+
+        if (order.TryGetProperty("OrderId", out var oid))
+        {
+            orderId = oid.GetString();
+        }
+
+        if (order.TryGetProperty("PaymentId", out var pid))
+        {
+            paymentId = pid.GetString();
+        }
+
+        if (order.TryGetProperty("TotalAmount", out var amt))
+        {
+            totalAmount = amt.GetString();
+        }
+
+        if (order.TryGetProperty("AddressData", out var addr))
+        {
+            address = addr;
+
+            if (address.TryGetProperty("FirstName", out var fn))
+                firstName = fn.GetString();
+
+            if (address.TryGetProperty("LastName", out var ln))
+                lastName = ln.GetString();
+
+            if (address.TryGetProperty("Address", out var ad))
+                fullAddress = ad.GetString();
+
+            if (address.TryGetProperty("State", out var st))
+                state = st.GetString();
+
+            if (address.TryGetProperty("Zip", out var zp))
+                zip = zp.GetString();
+
+            if (address.TryGetProperty("Country", out var ct))
+                country = ct.GetString();
+
+            if (address.TryGetProperty("Email", out var em))
+                email = em.GetString();
+
+            if (address.TryGetProperty("Phone", out var ph))
+                phone = ph.GetString();
+
+            if (address.TryGetProperty("Notes", out var nt))
+                notes = nt.GetString();
+        }
+
+        fullName = (firstName + " " + lastName).Trim();
+    }
+}
+
+<div class="site-wrap">
+
+    <div class="bg-light py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 mb-0">
+                    <a href="/">Home</a>
+                    <span class="mx-2 mb-0">/</span>
+                    <strong class="text-black">Thank You</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="site-section">
+        <div class="container">
+
+            <div class="row mb-5">
+                <div class="col-md-12 text-center">
+                    <span class="icon-check_circle display-3 text-success"></span>
+                    <h2 class="display-3 text-black">Thank you!</h2>
+                    <p class="lead mb-3">Your order was successfully completed.</p>
+
+                    @if (hasOrder)
+                    {
+                        <p class="mb-2"><strong>Order ID:</strong> @orderId</p>
+                        <p class="mb-4"><strong>Payment ID:</strong> @paymentId</p>
+                    }
+
+                    <p>
+                        <a href="/" class="btn btn-md height-auto px-4 py-3 btn-primary">Back to store</a>
+                    </p>
+                </div>
+            </div>
+
+            @if (hasOrder)
+            {
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="p-4 border rounded">
+                            <h3 class="h5 mb-3 text-black">Order Summary</h3>
+                            <p class="mb-2"><strong>Total Amount:</strong> ₹ @totalAmount</p>
+                            <p class="mb-2"><strong>Customer Name:</strong> @fullName</p>
+                            <p class="mb-2"><strong>Email:</strong> @email</p>
+                            <p class="mb-0"><strong>Phone:</strong> @phone</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="p-4 border rounded">
+                            <h3 class="h5 mb-3 text-black">Delivery Details</h3>
+                            <p class="mb-2"><strong>Address:</strong> @fullAddress</p>
+                            <p class="mb-2"><strong>State:</strong> @state</p>
+                            <p class="mb-2"><strong>Zip:</strong> @zip</p>
+                            <p class="mb-2"><strong>Country:</strong> @country</p>
+                            <p class="mb-0"><strong>Notes:</strong> @(string.IsNullOrWhiteSpace(notes) ? "N/A" : notes)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <div class="p-4 border rounded">
+                            <h3 class="h5 mb-4 text-black">Items Ordered</h3>
+
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th width="120">Quantity</th>
+                                        <th width="150">Price</th>
+                                        <th width="150">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (order.TryGetProperty("CartItems", out var cartItems) && cartItems.ValueKind == JsonValueKind.Array)
+                                    {
+                                        foreach (var item in cartItems.EnumerateArray())
+                                        {
+                                            var name = item.TryGetProperty("Name", out var nm) ? nm.GetString() : "";
+                                            var qty = item.TryGetProperty("Quantity", out var qt) ? qt.GetInt32() : 0;
+                                            var price = item.TryGetProperty("Price", out var pr) ? pr.GetDecimal() : 0;
+                                            var lineTotal = qty * price;
+
+                                            <tr>
+                                                <td>@name</td>
+                                                <td>@qty</td>
+                                                <td>₹ @price</td>
+                                                <td>₹ @lineTotal</td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="4" class="text-center">No items found.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div class="alert alert-warning">
+                            Order details not found.
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,227 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Pharmacy.Models.HomeVM
+
+<div class="site-blocks-cover" style="background-image: url('images/banner.png');">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mx-auto order-lg-2 align-self-center">
+                <div class="site-block-cover-content text-center">
+                    <h2 class="sub-title">Effective Medicine, New Medicine Everyday</h2>
+                    <h1>Welcome To Pharma</h1>
+                    <p>
+                        <a asp-controller="Pharmacy" asp-action="Shop" class="btn btn-primary px-5 py-3">Shop Now</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="site-section">
+    <div class="container">
+        <div class="row align-items-stretch section-overlap">
+            <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                <div class="banner-wrap bg-primary h-100">
+                    <a href="#" class="h-100">
+                        <h5>Free <br> Shipping</h5>
+                        <p>
+                            Amet sit amet dolor
+                            <strong>Lorem, ipsum dolor sit amet consectetur adipisicing.</strong>
+                        </p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                <div class="banner-wrap h-100">
+                    <a href="#" class="h-100">
+                        <h5>Season <br> Sale 50% Off</h5>
+                        <p>
+                            Amet sit amet dolor
+                            <strong>Lorem, ipsum dolor sit amet consectetur adipisicing.</strong>
+                        </p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                <div class="banner-wrap bg-warning h-100">
+                    <a href="#" class="h-100">
+                        <h5>Buy <br> A Gift Card</h5>
+                        <p>
+                            Amet sit amet dolor
+                            <strong>Lorem, ipsum dolor sit amet consectetur adipisicing.</strong>
+                        </p>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="site-section">
+    <div class="container">
+        <div class="row">
+            <div class="title-section text-center col-12">
+                <h2 class="text-uppercase">Popular Products</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var item in Model.PopularProducts)
+            {
+                <div class="col-sm-6 col-lg-4 text-center item mb-4">
+
+                    @if (item.PrescriptionRequired)
+                    {
+                        @* <span class="tag">Rx</span> *@
+                    }
+
+                    <a asp-controller="Pharmacy" asp-action="Shop">
+                        <img src="@item.Image" alt="Image" class="custom_class" style="height: 400px;  width: 100%;
+                             padding: 6px; border: 1px solid #51eaea; border-radius: 6px; ">
+                    </a>
+
+                    <h3 class="text-dark">@item.Name</h3> 
+
+                    <p class="price">₹ @item.PricePerStrip</p>
+
+                </div>
+            }
+        </div>
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <a href="@Url.Action("Store", "Pharmacy")" class="btn btn-primary px-4 py-3">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="site-section bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="title-section text-center col-12">
+                <h2 class="text-uppercase">New Products</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 block-3 products-wrap">
+                <div class="nonloop-block-3 owl-carousel">
+
+                    @foreach (var item in Model.NewProducts)
+                    {
+                        <div class="text-center item mb-4">
+                            <a href="#">
+                                <img src="@Url.Content("~" + item.Image)" alt="Image" style="height: 400px;  width: 100%;
+                                 padding: 6px; border: 1px solid #51eaea; border-radius: 6px; ">
+                            </a>
+
+                            <h3 class="text-dark">@item.Name</h3>
+
+                            <p class="price">₹ @item.PricePerStrip</p>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <div class="site-section">
+    <div class="container">
+        <div class="row">
+            <div class="title-section text-center col-12">
+                <h2 class="text-uppercase">Testimonials</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 block-3 products-wrap">
+                <div class="nonloop-block-3 no-direction owl-carousel">
+
+                    <div class="testimony">
+                        <blockquote>
+                            <img src="images/person_1.jpg" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+                            <p>&ldquo;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo omnis voluptatem consectetur quam tempore obcaecati maiores voluptate aspernatur iusto eveniet, placeat ab quod tenetur ducimus. Minus ratione sit quaerat unde.&rdquo;</p>
+                        </blockquote>
+
+                        <p>&mdash; Kelly Holmes</p>
+                    </div>
+
+                    <div class="testimony">
+                        <blockquote>
+                            <img src="images/person_2.jpg" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+                            <p>
+                                &ldquo;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo omnis voluptatem consectetur quam tempore
+                                obcaecati maiores voluptate aspernatur iusto eveniet, placeat ab quod tenetur ducimus. Minus ratione sit quaerat
+                                unde.&rdquo;
+                            </p>
+                        </blockquote>
+
+                        <p>&mdash; Rebecca Morando</p>
+                    </div>
+
+                    <div class="testimony">
+                        <blockquote>
+                            <img src="images/person_3.jpg" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+                            <p>
+                                &ldquo;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo omnis voluptatem consectetur quam tempore
+                                obcaecati maiores voluptate aspernatur iusto eveniet, placeat ab quod tenetur ducimus. Minus ratione sit quaerat
+                                unde.&rdquo;
+                            </p>
+                        </blockquote>
+
+                        <p>&mdash; Lucas Gallone</p>
+                    </div>
+
+                    <div class="testimony">
+                        <blockquote>
+                            <img src="images/person_4.jpg" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+                            <p>
+                                &ldquo;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo omnis voluptatem consectetur quam tempore
+                                obcaecati maiores voluptate aspernatur iusto eveniet, placeat ab quod tenetur ducimus. Minus ratione sit quaerat
+                                unde.&rdquo;
+                            </p>
+                        </blockquote>
+
+                        <p>&mdash; Andrew Neel</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<div class="site-section bg-secondary bg-image" style="background-image: url('images/bg_2.jpg');">
+    <div class="container">
+        <div class="row align-items-stretch">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('images/bg_1.jpg');">
+                    <div class="banner-1-inner align-self-center">
+                        <h2>Pharma Products</h2>
+                        <p>
+                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae ex ad minus rem odio voluptatem.
+                        </p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('images/bg_2.jpg');">
+                    <div class="banner-1-inner ml-auto  align-self-center">
+                        <h2>Rated by Experts</h2>
+                        <p>
+                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae ex ad minus rem odio voluptatem.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
